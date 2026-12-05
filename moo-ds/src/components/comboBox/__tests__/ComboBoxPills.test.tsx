@@ -26,6 +26,13 @@ describe('computePillFit', () => {
     expect(computePillFit([100, 100, 100], 240, 10, 0)).toBe(1);
   });
 
+  it('reserves the measured chip width when given one', () => {
+    // The live "+30 more" case: four pills fit against the 56px fallback but not against the 68px chip.
+    const widths = [51, 83, 53, 78, 100];
+    expect(computePillFit(widths, 366.5, 10.5, 0)).toBe(4);
+    expect(computePillFit(widths, 366.5, 10.5, 0, 68)).toBe(3);
+  });
+
   it('never collapses to zero pills — the first pill always shows', () => {
     expect(computePillFit([300], 100, 10, 0)).toBe(1);
     expect(computePillFit([300, 300], 100, 10, 0)).toBe(1);

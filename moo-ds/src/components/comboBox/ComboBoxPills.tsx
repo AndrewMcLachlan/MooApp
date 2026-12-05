@@ -2,8 +2,8 @@ import { type MouseEvent, useLayoutEffect, useRef, useState } from "react";
 import { useComboBox } from "./ComboBoxProvider";
 import { ComboBoxSelectedItem as SelectedItem } from "./ComboBoxSelectedItem";
 
-// Rough px reserved on the row for the trailing "+N more" chip and (when the
-// dropdown is open) the text input. Slightly generous so content never wraps.
+// Rough px reserved on the row for the text input (when the dropdown is open)
+// and for the "+N more" chip when it could not be measured.
 const CHIP_RESERVE = 56;
 const INPUT_RESERVE = 100;
 
@@ -14,13 +14,13 @@ const FIT_EPSILON = 1;
 
 // Greedy fit of pill widths onto one row. Exported for unit tests (jsdom has
 // no layout, so the measuring effect itself cannot be exercised there).
-export const computePillFit = (widths: number[], avail: number, gap: number, inputReserve: number): number => {
+export const computePillFit = (widths: number[], avail: number, gap: number, inputReserve: number, chipWidth: number = CHIP_RESERVE): number => {
     if (widths.length === 0) return 0;
 
     const totalAll = widths.reduce((sum, w, i) => sum + w + (i ? gap : 0), 0);
     if (totalAll + inputReserve <= avail + FIT_EPSILON) return widths.length;
 
-    const reserve = CHIP_RESERVE + gap + inputReserve;
+    const reserve = chipWidth + gap + inputReserve;
     let used = 0;
     let fitCount = 0;
     for (let i = 0; i < widths.length; i++) {
@@ -93,8 +93,9 @@ export const ComboBoxPills = () => {
         const gap = parseFloat(style.columnGap || style.gap) || 12;
         const widths = pills.map(el => el.getBoundingClientRect().width);
         const inputReserve = show ? INPUT_RESERVE + gap : 0;
+        const chipWidth = wrap.querySelector<HTMLElement>(".cb-more")?.getBoundingClientRect().width || undefined;
 
-        setFit(computePillFit(widths, avail, gap, inputReserve));
+        setFit(computePillFit(widths, avail, gap, inputReserve, chipWidth));
         setMeasuring(false);
     }, [measuring, count, show]);
 
@@ -136,6 +137,7 @@ export const ComboBoxPills = () => {
     return (
         <div className="cb-pills" ref={wrapRef}>
             {visible.map(pill)}
+            {measuring && count > 1 && <button type="button" className="cb-more" aria-hidden="true" tabIndex={-1}>+{count} more</button>}
             {!measuring && hidden > 0 && <button type="button" className="cb-more" onClick={toggleExpanded}>+{hidden} more</button>}
         </div>
     );

@@ -239,3 +239,9 @@
         --badge-font-size: 0.75rem;
     }
 }
+
+/* Keeps the pills out of an auto-layout column's width, or the column grows to fit every pill and "+N more" never shows. */
+td .combo-box {
+    contain: inline-size;
+    min-width: 10rem;
+}
