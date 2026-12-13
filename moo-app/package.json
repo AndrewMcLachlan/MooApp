@@ -27,11 +27,11 @@
     "@andrewmclachlan:registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
-    "@azure/msal-browser": "^5.31.0",
+    "@azure/msal-browser": "^5.31.1",
     "axios": "^1.22.0",
     "classnames": "^2.5.1",
     "date-fns": "^4.4.0",
-    "react-error-boundary": "^6.1.6",
+    "react-error-boundary": "^6.1.7",
     "react-toastify": "^11.2.0",
     "use-debounce": "^10.1.1"
   },
@@ -58,7 +58,7 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.14",
+    "@testing-library/user-event": "^14.6.15",
     "@types/jest": "^30.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -76,11 +76,11 @@
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
-    "@tanstack/react-query": "^5.108.4",
+    "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-query-persist-client": "^5.101.2",
-    "@tanstack/react-router": "^1.170.45",
+    "@tanstack/react-router": "^1.171.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0"
+    "react-hook-form": "^7.93.0"
   }
 }
