@@ -5,18 +5,24 @@ import * as Icons from '@andrewmclachlan/moo-icons';
 // Complete list of all icon names based on exports
 const iconNames = [
   'Application',
+  'Bank',
   'BarChart',
   'Bell',
   'Budget',
+  'Car',
+  'Card',
   'Cog',
+  'CruiseShip',
   'Dashboard',
   'Database',
   'HamburgerMenu',
   'Hierarchy',
+  'House',
   'Import',
   'Information',
   'LeftRightArrow',
   'List',
+  'MoneyInHand',
   'NestedList',
   'PieChart',
   'PiggyBank',
@@ -274,7 +280,7 @@ describe('moo-icons', () => {
     });
 
     describe('Finance icons', () => {
-      const financeIcons = ['Budget', 'PiggyBank', 'TwoCoins', 'Transaction'];
+      const financeIcons = ['Bank', 'Budget', 'Card', 'MoneyInHand', 'PiggyBank', 'TwoCoins', 'Transaction'];
 
       financeIcons.forEach((iconName) => {
         it(`${iconName} renders correctly`, () => {
