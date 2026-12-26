@@ -1,8 +1,8 @@
 import { Page } from "@andrewmclachlan/moo-app";
 import { Icon, Section } from "@andrewmclachlan/moo-ds";
 import {
-    Application, BarChart, Budget, Cog, Dashboard, Database,
-    HamburgerMenu, Hierarchy, Import, LeftRightArrow, List, NestedList,
+    Application, Bank, BarChart, Budget, Car, Card, Cog, CruiseShip, Dashboard, Database,
+    HamburgerMenu, Hierarchy, House, Import, LeftRightArrow, List, MoneyInHand, NestedList,
     PieChart,
     PiggyBank, PullRequest, Reports, Rules, Sliders, Sparkle, Stack, Tag,
     Tags, Trendline, TwoCoins, Transaction, UpDownArrow, User,
@@ -11,16 +11,22 @@ import {
 
 const icons = [
     { name: "Application", component: Application },
+    { name: "Bank", component: Bank },
     { name: "BarChart", component: BarChart },
+    { name: "Car", component: Car },
+    { name: "Card", component: Card },
     { name: "Cog", component: Cog },
+    { name: "CruiseShip", component: CruiseShip },
     { name: "Dashboard", component: Dashboard },
     { name: "Database", component: Database },
     { name: "Budget", component: Budget },
     { name: "HamburgerMenu", component: HamburgerMenu },
     { name: "Hierarchy", component: Hierarchy },
+    { name: "House", component: House },
     { name: "Import", component: Import },
     { name: "LeftRightArrow", component: LeftRightArrow },
     { name: "List", component: List },
+    { name: "MoneyInHand", component: MoneyInHand },
     { name: "NestedList", component: NestedList },
     { name: "PieChart", component: PieChart },
     { name: "PiggyBank", component: PiggyBank },
