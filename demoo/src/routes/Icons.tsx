@@ -4,7 +4,7 @@ import {
     Application, Bank, BarChart, Budget, Car, Card, Cog, CruiseShip, Dashboard, Database,
     HamburgerMenu, Hierarchy, House, Import, LeftRightArrow, List, MoneyInHand, NestedList,
     PieChart,
-    PiggyBank, PullRequest, Reports, Rules, Sliders, Sparkle, Stack, Tag,
+    PiggyBank, Plug, PullRequest, Reports, Rules, Sliders, Sparkle, Stack, Tag,
     Tags, Trendline, TwoCoins, Transaction, UpDownArrow, User,
     UserShield, Users,
 } from "@andrewmclachlan/moo-icons";
@@ -30,6 +30,7 @@ const icons = [
     { name: "NestedList", component: NestedList },
     { name: "PieChart", component: PieChart },
     { name: "PiggyBank", component: PiggyBank },
+    { name: "Plug", component: Plug },
     { name: "PullRequest", component: PullRequest },
     { name: "Reports", component: Reports },
     { name: "Rules", component: Rules },
