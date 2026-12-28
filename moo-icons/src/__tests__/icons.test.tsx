@@ -26,6 +26,7 @@ const iconNames = [
   'NestedList',
   'PieChart',
   'PiggyBank',
+  'Plug',
   'PullRequest',
   'Reports',
   'Rules',
@@ -304,7 +305,7 @@ describe('moo-icons', () => {
     });
 
     describe('System icons', () => {
-      const sysIcons = ['Cog', 'Sliders', 'Database', 'Import', 'Application'];
+      const sysIcons = ['Cog', 'Sliders', 'Database', 'Import', 'Application', 'Plug'];
 
       sysIcons.forEach((iconName) => {
         it(`${iconName} renders correctly`, () => {

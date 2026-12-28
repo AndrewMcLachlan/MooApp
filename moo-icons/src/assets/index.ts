@@ -20,6 +20,7 @@ export { default as MoneyInHand } from "./money-in-hand.svg";
 export { default as NestedList } from "./nested-list.svg";
 export { default as PieChart } from "./pie-chart.svg";
 export { default as PiggyBank } from "./piggybank.svg";
+export { default as Plug } from "./plug.svg";
 export { default as PullRequest } from "./pull-request.svg";
 export { default as Reports } from "./reports.svg";
 export { default as Rules } from "./rules.svg";
