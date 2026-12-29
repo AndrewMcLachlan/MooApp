@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SectionTable } from "@andrewmclachlan/moo-ds";
+import { IconButton, SectionTable } from "@andrewmclachlan/moo-ds";
 
 const meta = {
     title: "Moo App/Layout/SectionTable",
@@ -81,6 +81,15 @@ export const Accent: Story = {
     args: {
         header: "Accented",
         accent: "#c0392b",
+        striped: true,
+        children: sampleTableContent,
+    },
+};
+
+export const HeaderActions: Story = {
+    args: {
+        header: "User List",
+        headerActions: <IconButton icon="plus" size="sm" variant="outline-primary" aria-label="Add user">Add</IconButton>,
         striped: true,
         children: sampleTableContent,
     },

@@ -166,6 +166,38 @@ describe('Section', () => {
     });
   });
 
+  describe('headerActions prop', () => {
+    it('renders the actions beside the heading, not inside it', () => {
+      const { container } = render(
+        <Section header="My Section" headerActions={<button>Add</button>}>Content</Section>,
+        { wrapper }
+      );
+
+      expect(container.querySelector('section > .section-heading > h2.section-header')).toHaveTextContent('My Section');
+      expect(container.querySelector('.section-heading > .section-actions')).toContainElement(screen.getByRole('button', { name: 'Add' }));
+      expect(screen.getByRole('heading')).toHaveAccessibleName('My Section');
+    });
+
+    it('keeps the actions out of a linked header', () => {
+      render(
+        <Section header="My Section" to="/some-path" headerActions={<button>Add</button>}>Content</Section>,
+        { wrapper }
+      );
+
+      expect(screen.getByTestId('mock-link')).not.toContainElement(screen.getByRole('button'));
+    });
+
+    it('adds no wrapper without actions', () => {
+      const { container } = render(
+        <Section header="My Section">Content</Section>,
+        { wrapper }
+      );
+
+      expect(container.querySelector('section > h2.section-header')).toBeInTheDocument();
+      expect(container.querySelector('.section-heading')).not.toBeInTheDocument();
+    });
+  });
+
   describe('to prop (linked header)', () => {
     it('wraps header in link when to prop is provided', () => {
       render(

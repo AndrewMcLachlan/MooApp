@@ -47,6 +47,17 @@ describe('SectionTable', () => {
       expect(container.querySelector('.section-table')).toBeInTheDocument();
     });
 
+    it.each(['Table Title', undefined])('renders headerActions in the Section wrapper (header: %s)', (header) => {
+      const { container } = render(
+        <SectionTable header={header} headerActions={<button>Add</button>}>
+          <tbody><tr><td>Data</td></tr></tbody>
+        </SectionTable>
+      );
+
+      expect(container.querySelector('section.section-table .section-actions')).toContainElement(screen.getByRole('button', { name: 'Add' }));
+      expect(container.querySelector('section.section-table > table')).not.toHaveClass('section');
+    });
+
     it('passes accent to the Section wrapper', () => {
       const { container } = render(
         <SectionTable header="Table Title" accent="red">

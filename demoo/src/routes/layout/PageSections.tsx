@@ -1,5 +1,5 @@
 import { Page } from "@andrewmclachlan/moo-app";
-import { Section, SectionTable, Stack, Collapsible, Widget, Row, Badge } from "@andrewmclachlan/moo-ds";
+import { IconButton, Section, SectionTable, Stack, Collapsible, Widget, Row, Badge } from "@andrewmclachlan/moo-ds";
 import { layoutNav } from "../../nav";
 
 export const PageSections = () => {
@@ -58,6 +58,20 @@ export const PageSections = () => {
                 <tbody>
                     <tr><td>Everyday</td><td>$1,240.00</td></tr>
                     <tr><td>Savings</td><td>$18,500.00</td></tr>
+                </tbody>
+            </SectionTable>
+
+            <SectionTable
+                header="SectionTable with header actions"
+                headerSize={4}
+                headerActions={<IconButton icon="plus" size="sm" variant="outline-primary" aria-label="Add group">Add</IconButton>}
+                hover
+            >
+                <thead>
+                    <tr><th>Prop</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>headerActions</td><td>Controls at the right of the header</td></tr>
                 </tbody>
             </SectionTable>
 

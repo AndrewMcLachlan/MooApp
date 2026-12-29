@@ -73,7 +73,7 @@ main.dashboard {
         /* .skeleton-chart is excluded so it keeps the min-height floor declared
            with the component. Zeroing it here and restoring it below would make
            the same value true in two places. */
-        > *:not(.section-header):not(.skeleton-chart) {
+        > *:not(.section-header):not(.section-heading):not(.skeleton-chart) {
             flex: none;
             min-height: 0;
             overflow: hidden;

@@ -62,6 +62,35 @@
     border-bottom-width: 0;
 }
 
+/* Header with actions beside it. The row takes over the heading's own padding and rule, so the rule
+   runs under the actions as well. */
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    padding: 0 0 1rem;
+
+    :is(h1, h2, h3, h4, h5, h6) {
+        padding: 0;
+        border-bottom: 0;
+    }
+
+    .section-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-left: auto;
+    }
+}
+
+.section.section-table > .section-heading {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-colour);
+}
+
 .section.section-accent {
     --section-accent-width: 4px;
 
