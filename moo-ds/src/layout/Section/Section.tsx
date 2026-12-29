@@ -1,6 +1,7 @@
 import classNames from "classnames";
 import { SectionSubheading, type SectionSubheadingComponent } from "./SectionSubheading";
 import { SectionHeader, type SectionHeaderComponent } from "./SectionHeader";
+import { SectionHeading } from "./SectionHeading";
 import { SectionBody, type SectionBodyComponent } from "./SectionBody";
 import { useLink } from "../../providers/LinkProvider";
 
@@ -10,7 +11,7 @@ export type SectionComponent = React.FC<React.PropsWithChildren<SectionProps>> &
     Subheading: SectionSubheadingComponent;
 };
 
-const Section: SectionComponent = ({ header, headerSize = 2, to, accent, children, className, style, ...rest }) => {
+const Section: SectionComponent = ({ header, headerSize = 2, headerActions, to, accent, children, className, style, ...rest }) => {
 
     const H: any = `h${headerSize}`;
     const Link = useLink();
@@ -24,7 +25,7 @@ const Section: SectionComponent = ({ header, headerSize = 2, to, accent, childre
     return (
 
         <section className={classNames("section", accent && "section-accent", className)} style={accentStyle} {...rest}>
-            {headerNode}
+            <SectionHeading actions={headerActions}>{headerNode}</SectionHeading>
             {children}
         </section>
     );
@@ -39,6 +40,8 @@ export { Section };
 export interface SectionProps extends React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> {
     header?: string | React.ReactNode;
     headerSize?: 1 | 2 | 3 | 4 | 5 | 6;
+    /** Controls shown at the right of the header, such as an Add button. */
+    headerActions?: React.ReactNode;
     to?: string;
     /** A CSS colour for a bar down the section's left edge. */
     accent?: string;

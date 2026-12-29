@@ -12,11 +12,12 @@ const TestSectionForm: React.FC<{
   onSubmit?: (data: FormData) => void;
   header?: string | React.ReactNode;
   headerSize?: 1 | 2 | 3 | 4 | 5 | 6;
+  headerActions?: React.ReactNode;
   children?: React.ReactNode;
-}> = ({ onSubmit = () => {}, header, headerSize, children }) => {
+}> = ({ onSubmit = () => {}, header, headerSize, headerActions, children }) => {
   const form = useForm<FormData>({ defaultValues: { name: '' } });
   return (
-    <SectionForm<FormData> form={form} onSubmit={onSubmit} header={header} headerSize={headerSize}>
+    <SectionForm<FormData> form={form} onSubmit={onSubmit} header={header} headerSize={headerSize} headerActions={headerActions}>
       {children}
     </SectionForm>
   );
@@ -42,6 +43,15 @@ describe('SectionForm', () => {
       );
 
       expect(screen.getByTestId('child')).toBeInTheDocument();
+    });
+
+    it('renders headerActions beside the header', () => {
+      const { container } = render(
+        <TestSectionForm header="Form Title" headerActions={<button type="button">Reset</button>} />
+      );
+
+      expect(container.querySelector('form.section > .section-heading > h2')).toHaveTextContent('Form Title');
+      expect(container.querySelector('.section-actions')).toContainElement(screen.getByRole('button', { name: 'Reset' }));
     });
 
     it('renders string header as h2 by default', () => {

@@ -19,6 +19,14 @@ const data: Item[] = [
 ];
 
 describe("SectionDataGrid", () => {
+    it("renders headerActions in the Section wrapper", () => {
+        const { container } = render(
+            <SectionDataGrid data={data} columns={columns} header="Items" headerActions={<button>Add</button>} />,
+        );
+
+        expect(container.querySelector("section.section-table .section-actions")).toContainElement(screen.getByRole("button", { name: "Add" }));
+    });
+
     describe("rendering without header", () => {
         it("renders DataGrid directly when no header", () => {
             render(
